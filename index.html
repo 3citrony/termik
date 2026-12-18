@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Termik – nauka termometru</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <h1>🌡️ Termik</h1>
+  <div class="score" id="score" hidden>
+    <span>⭐ <b id="stars">0</b></span>
+    <span>🔥 seria: <b id="streak">0</b></span>
+  </div>
+</header>
+
+<main>
+  <!-- MENU -->
+  <section id="menu" class="screen active">
+    <p class="lead">Cześć! Nauczmy się odczytywać, ile stopni pokazuje termometr.</p>
+
+    <h2>1. Wybierz poziom</h2>
+    <div class="levels" id="levels">
+      <button class="level selected" data-level="0"><span class="big">🐣</span>Łatwy<small>0–50 °C, co 10</small></button>
+      <button class="level" data-level="1"><span class="big">🦊</span>Średni<small>−20–40 °C, co 5</small></button>
+      <button class="level" data-level="2"><span class="big">🦉</span>Trudny<small>−30–50 °C, co 1</small></button>
+    </div>
+
+    <h2>2. Wybierz zabawę</h2>
+    <div class="modes">
+      <button class="mode" data-mode="explore"><span class="big">🔍</span>Poznaj<small>Przesuwaj słupek i patrz, co się dzieje</small></button>
+      <button class="mode" data-mode="read"><span class="big">👀</span>Odczytaj<small>Ile stopni pokazuje termometr?</small></button>
+      <button class="mode" data-mode="set"><span class="big">✋</span>Ustaw<small>Ustaw termometr na podaną temperaturę</small></button>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="game" class="screen">
+    <div class="game-bar">
+      <button class="back" id="back">⬅ Menu</button>
+      <div class="progress" id="progress"></div>
+      <button class="sound" id="soundBtn" title="Dźwięk">🔊</button>
+    </div>
+
+    <div class="game-body">
+      <div class="thermo-wrap">
+        <svg id="thermo" viewBox="0 0 200 560" role="img" aria-label="Termometr"></svg>
+      </div>
+
+      <div class="panel">
+        <div class="question" id="question"></div>
+        <div class="explain" id="explain"></div>
+        <div class="answers" id="answers"></div>
+        <div class="setctrl" id="setctrl">
+          <button class="step" id="minus" aria-label="mniej">−</button>
+          <div class="current" id="current"></div>
+          <button class="step" id="plus" aria-label="więcej">+</button>
+        </div>
+        <button class="primary" id="check">Sprawdź ✔</button>
+        <div class="feedback" id="feedback" aria-live="polite"></div>
+        <button class="primary" id="next">Dalej ➡</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- SUMMARY -->
+  <section id="summary" class="screen">
+    <div class="card">
+      <div class="trophy" id="trophy">🏆</div>
+      <h2 id="sumTitle">Brawo!</h2>
+      <p id="sumText"></p>
+      <div class="sum-stars" id="sumStars"></div>
+      <div class="sum-buttons">
+        <button class="primary" id="again">Jeszcze raz 🔁</button>
+        <button class="secondary" id="toMenu">Menu</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<canvas id="confetti"></canvas>
+<script src="app.js"></script>
+</body>
+</html>

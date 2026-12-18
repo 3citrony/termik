@@ -1,0 +1,190 @@
+:root {
+  --bg1: #e0f2fe;
+  --bg2: #fef3c7;
+  --ink: #1e293b;
+  --muted: #64748b;
+  --card: #ffffff;
+  --accent: #f97316;
+  --accent-dark: #c2410c;
+  --blue: #2563eb;
+  --good: #16a34a;
+  --bad: #dc2626;
+  --radius: 22px;
+  font-size: 18px;
+}
+
+* { box-sizing: border-box; }
+
+html, body { margin: 0; min-height: 100%; }
+
+body {
+  font-family: "Comic Sans MS", "Chalkboard SE", "Segoe UI Rounded", "Nunito", system-ui, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(160deg, var(--bg1), var(--bg2));
+  min-height: 100vh;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  touch-action: manipulation;
+}
+
+.top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.top h1 { margin: 0; font-size: 1.8rem; }
+.score { display: flex; gap: 16px; font-size: 1.1rem; background: var(--card); padding: 6px 16px; border-radius: 999px; box-shadow: 0 2px 8px #0001; }
+
+main { max-width: 1000px; margin: 0 auto; padding: 0 16px 32px; }
+
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn .3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+.lead { font-size: 1.25rem; text-align: center; margin: 8px 0 20px; }
+h2 { font-size: 1.3rem; margin: 24px 0 12px; }
+
+.levels, .modes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 14px;
+}
+
+.level, .mode {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 1.25rem;
+  font-weight: bold;
+  box-shadow: 0 4px 0 #cbd5e1, 0 6px 16px #0001;
+  border: 3px solid transparent;
+  transition: transform .1s, border-color .15s;
+}
+.level:hover, .mode:hover { transform: translateY(-2px); }
+.level:active, .mode:active { transform: translateY(2px); box-shadow: 0 2px 0 #cbd5e1; }
+.level.selected { border-color: var(--accent); background: #fff7ed; }
+.level small, .mode small { font-weight: normal; font-size: .85rem; color: var(--muted); text-align: center; }
+.big { font-size: 2.6rem; line-height: 1.1; }
+
+/* GAME */
+.game-bar { display: flex; align-items: center; gap: 12px; margin-bottom: 8px; }
+.back, .sound { background: var(--card); padding: 8px 14px; border-radius: 999px; box-shadow: 0 2px 6px #0001; }
+.progress { flex: 1; display: flex; gap: 6px; justify-content: center; flex-wrap: wrap; }
+.progress .dot { width: 18px; height: 18px; border-radius: 50%; background: #fff; border: 2px solid #cbd5e1; }
+.progress .dot.ok { background: var(--good); border-color: var(--good); }
+.progress .dot.fail { background: var(--bad); border-color: var(--bad); }
+.progress .dot.now { border-color: var(--accent); transform: scale(1.2); }
+
+.game-body {
+  display: grid;
+  grid-template-columns: minmax(180px, 260px) 1fr;
+  gap: 20px;
+  align-items: start;
+}
+@media (max-width: 640px) {
+  .game-body { grid-template-columns: 1fr; }
+  .thermo-wrap { max-width: 220px; margin: 0 auto; }
+}
+
+.thermo-wrap {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 10px;
+  box-shadow: 0 6px 20px #0001;
+}
+#thermo { width: 100%; height: auto; display: block; touch-action: none; user-select: none; }
+#thermo.draggable { cursor: ns-resize; }
+#thermo text { font-family: inherit; }
+
+.panel {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: 0 6px 20px #0001;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  align-items: center;
+  text-align: center;
+}
+
+.question { font-size: 1.5rem; font-weight: bold; }
+.explain { font-size: 1.1rem; color: var(--muted); min-height: 1.2em; }
+.explain .emoji { font-size: 3.5rem; display: block; }
+.explain .label { font-size: 1.6rem; color: var(--ink); font-weight: bold; }
+
+.answers { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; width: 100%; max-width: 420px; }
+.answers button {
+  background: #eff6ff;
+  border: 3px solid #bfdbfe;
+  border-radius: 18px;
+  padding: 16px 8px;
+  font-size: 1.6rem;
+  font-weight: bold;
+  transition: transform .1s;
+}
+.answers button:hover:not(:disabled) { transform: scale(1.04); }
+.answers button.right { background: #dcfce7; border-color: var(--good); }
+.answers button.wrong { background: #fee2e2; border-color: var(--bad); animation: shake .4s; }
+.answers button:disabled { cursor: default; }
+
+.setctrl { display: flex; align-items: center; gap: 18px; }
+.step {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--blue); color: #fff; font-size: 2rem; font-weight: bold;
+  box-shadow: 0 4px 0 #1e40af;
+}
+.step:active { transform: translateY(3px); box-shadow: 0 1px 0 #1e40af; }
+.current { font-size: 2.4rem; font-weight: bold; min-width: 140px; }
+
+.primary, .secondary {
+  padding: 14px 32px;
+  border-radius: 999px;
+  font-size: 1.3rem;
+  font-weight: bold;
+}
+.primary { background: var(--accent); color: #fff; box-shadow: 0 4px 0 var(--accent-dark); }
+.primary:active { transform: translateY(3px); box-shadow: 0 1px 0 var(--accent-dark); }
+.secondary { background: #e2e8f0; box-shadow: 0 4px 0 #94a3b8; }
+
+.feedback { font-size: 1.3rem; font-weight: bold; min-height: 1.5em; }
+.feedback.good { color: var(--good); }
+.feedback.bad { color: var(--bad); }
+.feedback small { display: block; font-weight: normal; color: var(--muted); font-size: 1rem; margin-top: 6px; }
+
+[hidden] { display: none !important; }
+
+@keyframes shake {
+  0%, 100% { transform: translateX(0); }
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* SUMMARY */
+.card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 32px;
+  text-align: center;
+  max-width: 480px;
+  margin: 30px auto;
+  box-shadow: 0 6px 20px #0001;
+}
+.trophy { font-size: 5rem; }
+.sum-stars { font-size: 2.6rem; letter-spacing: 6px; margin: 10px 0 20px; }
+.sum-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+
+#confetti { position: fixed; inset: 0; pointer-events: none; width: 100%; height: 100%; }
